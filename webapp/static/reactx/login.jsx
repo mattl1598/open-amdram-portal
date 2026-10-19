@@ -58,13 +58,13 @@ function Login({content}) {
 				</Tab>
 			</Tabs>
 			<Files title={"Members Documents"} files={content.files}>
-				<File href={"https://checkout.square.site/buy/2RAQ4QC2TWDCTY6WTQSAXZHG"}
+				<File href={"https://square.link/u/J3NfuLRD"}
 				      subtext={"Click to pay."} key={"A"} target={"_blank"}
 				      fileType={"file"} icon={"important"}
 				>
 					Adult Membership Subs
 				</File>
-				<File href={"https://checkout.square.site/buy/PMRGF2GUVKGHNFZCOJMQQKXT"}
+				<File href={"https://square.link/u/is8mQ9q2"}
 				      subtext={"Click to pay."} key={"J"} target={"_blank"}
 				      fileType={"file"} icon={"important"}
 				>
