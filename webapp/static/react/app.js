@@ -3586,14 +3586,14 @@ function Login({
     title: "Members Documents",
     files: content.files
   }, /*#__PURE__*/React.createElement(File, {
-    href: "https://checkout.square.site/buy/2RAQ4QC2TWDCTY6WTQSAXZHG",
+    href: "https://square.link/u/J3NfuLRD",
     subtext: "Click to pay.",
     key: "A",
     target: "_blank",
     fileType: "file",
     icon: "important"
   }, "Adult Membership Subs"), /*#__PURE__*/React.createElement(File, {
-    href: "https://checkout.square.site/buy/PMRGF2GUVKGHNFZCOJMQQKXT",
+    href: "https://square.link/u/is8mQ9q2",
     subtext: "Click to pay.",
     key: "J",
     target: "_blank",
