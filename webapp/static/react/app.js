@@ -8206,7 +8206,7 @@ function TicketItem({
     className: "desc"
   }, maxSeats < 10 && maxSeats > 0 ? /*#__PURE__*/React.createElement("h3", {
     className: "price"
-  }, "Only ", maxSeats, " seat", maxSeats > 1 ? "s" : "", " remaining!") : /*#__PURE__*/React.createElement(React.Fragment, null), "Content Warning: Mild Language used throughout. Best suited for audiences 14+ ", /*#__PURE__*/React.createElement("br", null), "Doors open 30 minutes before the show starts. ", /*#__PURE__*/React.createElement("br", null), "Tickets can be collected at the venue. ", /*#__PURE__*/React.createElement("br", null), "Leave any seating requests in the notes box at checkout."), /*#__PURE__*/React.createElement("div", {
+  }, "Only ", maxSeats, " seat", maxSeats > 1 ? "s" : "", " remaining!") : /*#__PURE__*/React.createElement(React.Fragment, null), "Doors open 30 minutes before the show starts. ", /*#__PURE__*/React.createElement("br", null), "Tickets can be collected at the venue. ", /*#__PURE__*/React.createElement("br", null), "Leave any seating requests in the notes box at checkout. ", /*#__PURE__*/React.createElement("br", null), "May contain mild flashing lights, loud noises, and theatrical special effects."), /*#__PURE__*/React.createElement("div", {
     className: "quantities"
   }, Object.keys(quantities).map(type => TicketQuantity({
     type
