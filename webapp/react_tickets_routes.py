@@ -126,7 +126,7 @@ def send_new_receipt():
 			"code": 400,
 			"msg": "Show ID is required."
 		}
-	elif not ref:
+	elif not ref and ref != 0:
 		return {
 			"code": 400,
 			"msg": "Reference is required."
