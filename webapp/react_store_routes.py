@@ -15,7 +15,6 @@ from flask import current_app as app
 from webapp.react_email_routes import send_order_confirmation
 from webapp.react_permissions import check_page_permission
 from webapp.react_support_routes import discord_notif
-from webapp.react_tickets_routes import deep_to_dict
 from webapp.tickets_routes import collect_orders, get_ticket_types, OrderInfo
 
 bp = Blueprint("react_store_routes", __name__)
@@ -318,3 +317,19 @@ def ticket_checkout_success():
 			"react_template.html",
 			data=data
 		)
+
+def deep_to_dict(obj: dict):
+	keys_to_delete = []
+	for key, value in obj.items():
+		if type(value) not in [str, int, float, bool, list, type(None)]:
+			obj[key] = deep_to_dict(dict(value))
+		else:
+			if not isinstance(value, type(None)):
+				obj[key] = value
+			else:
+				keys_to_delete.append(key)
+
+	for key in keys_to_delete:
+		del obj[key]
+
+	return obj
