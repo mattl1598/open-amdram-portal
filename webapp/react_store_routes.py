@@ -216,8 +216,8 @@ def checkout_payment():
 			)
 			db.session.add(new_log)
 			db.session.commit()
-		except Exception as e:
-			print(e)
+		except Exception as ex:
+			print(ex)
 		print(f"Failed to send Email receipt: {e}")
 		pass
 
