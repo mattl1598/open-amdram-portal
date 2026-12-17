@@ -11,7 +11,7 @@ from flask import current_app as app
 
 # from webapp import db
 from webapp.react_support_routes import discord_notif
-from webapp.models import db, KeyValue, Performance, Show
+from webapp.models import db, GeneralLog, KeyValue, Performance, Show
 
 bp = Blueprint("react_email_routes", __name__)
 
@@ -77,7 +77,17 @@ def send_email(body, subject, to, email_from, bcc=[]):
 		"askReceipt": "no"
 	}
 	response = requests.post(url, headers=headers, json=data)
-	return response.json()
+	response_json = response.json()
+	try:
+		new_log = GeneralLog(
+			function="send_email",
+			data=response_json
+		)
+		db.session.add(new_log)
+		db.session.commit()
+	except Exception as e:
+		print(e)
+	return response_json
 
 
 def send_order_confirmation(order):
@@ -131,6 +141,19 @@ def send_order_confirmation(order):
 		"total": order.total_money.amount,
 		"date": datetime.strptime(order.created_at, "%Y-%m-%dT%H:%M:%S.%fZ")
 	}
+
+	try:
+		new_log = GeneralLog(
+			function="send_email",
+			data={
+				"order_details": order_details,
+				"items": items
+			}
+		)
+		db.session.add(new_log)
+		db.session.commit()
+	except Exception as e:
+		print(e)
 
 	body = render_template("order_email_template.html", items=items, order_details=order_details)
 

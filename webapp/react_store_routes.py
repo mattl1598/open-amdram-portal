@@ -208,8 +208,29 @@ def checkout_payment():
 		send_order_confirmation(new_order_result.order)
 	except Exception as e:
 		# app.logger.error(f"Failed to send Discord notification: {e}")
+		try:
+			new_log = GeneralLog(
+				function="checkout_payment",
+				route="/tickets/checkout/payment",
+				data=str(e)
+			)
+			db.session.add(new_log)
+			db.session.commit()
+		except Exception as e:
+			print(e)
 		print(f"Failed to send Email receipt: {e}")
 		pass
+
+	try:
+		new_log = GeneralLog(
+			function="checkout_payment",
+			route="/tickets/checkout/payment",
+			data=str(e)
+		)
+		db.session.add(new_log)
+		db.session.commit()
+	except Exception as e:
+		print(e)
 
 	return {
 		"code": 200,

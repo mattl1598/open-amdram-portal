@@ -337,6 +337,15 @@ class OrderLog(db.Model):
 	other = db.Column(db.Text())
 
 
+class GeneralLog(db.Model, NewIdGetter):
+	id = db.Column(db.String(16), primary_key=True)
+	date = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
+	session = db.Column(db.String(64))
+	function = db.Column(db.String(64))
+	route = db.Column(db.String(256))
+	data = db.Column(db.Text)
+
+
 class StaticMedia(db.Model, NewIdGetter):
 	id = db.Column(db.String(16), primary_key=True)
 	date = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
