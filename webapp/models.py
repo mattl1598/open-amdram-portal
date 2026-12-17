@@ -343,7 +343,7 @@ class GeneralLog(db.Model, NewIdGetter):
 	session = db.Column(db.String(64))
 	function = db.Column(db.String(64))
 	route = db.Column(db.String(256))
-	data = db.Column(db.Text)
+	data = db.Column(db.JSON)
 
 
 class StaticMedia(db.Model, NewIdGetter):

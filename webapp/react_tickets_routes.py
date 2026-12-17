@@ -1122,7 +1122,7 @@ def payouts():
 def deep_to_dict(obj: dict):
 	keys_to_delete = []
 	for key, value in obj.items():
-		if type(value) not in [str, int, float, bool, type(None)]:
+		if type(value) not in [str, int, float, bool, list, type(None)]:
 			obj[key] = deep_to_dict(dict(value))
 		else:
 			if not isinstance(value, type(None)):

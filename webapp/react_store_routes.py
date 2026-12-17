@@ -15,6 +15,7 @@ from flask import current_app as app
 from webapp.react_email_routes import send_order_confirmation
 from webapp.react_permissions import check_page_permission
 from webapp.react_support_routes import discord_notif
+from webapp.react_tickets_routes import deep_to_dict
 from webapp.tickets_routes import collect_orders, get_ticket_types, OrderInfo
 
 bp = Blueprint("react_store_routes", __name__)
@@ -210,9 +211,12 @@ def checkout_payment():
 		# app.logger.error(f"Failed to send Discord notification: {e}")
 		try:
 			new_log = GeneralLog(
+				id=GeneralLog.get_new_id(),
 				function="checkout_payment",
 				route="/tickets/checkout/payment",
-				data=str(e)
+				data={
+					"error": str(e)
+				}
 			)
 			db.session.add(new_log)
 			db.session.commit()
@@ -223,9 +227,10 @@ def checkout_payment():
 
 	try:
 		new_log = GeneralLog(
+			id=GeneralLog.get_new_id(),
 			function="checkout_payment",
 			route="/tickets/checkout/payment",
-			data=str(e)
+			data=deep_to_dict(new_order_result.order)
 		)
 		db.session.add(new_log)
 		db.session.commit()

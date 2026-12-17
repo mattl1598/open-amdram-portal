@@ -80,6 +80,7 @@ def send_email(body, subject, to, email_from, bcc=[]):
 	response_json = response.json()
 	try:
 		new_log = GeneralLog(
+			id=GeneralLog.get_new_id(),
 			function="send_email",
 			data=response_json
 		)
@@ -144,6 +145,7 @@ def send_order_confirmation(order):
 
 	try:
 		new_log = GeneralLog(
+			id=GeneralLog.get_new_id(),
 			function="send_email",
 			data={
 				"order_details": order_details,
