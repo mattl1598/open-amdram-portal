@@ -1,4 +1,5 @@
 import base64
+import json
 from datetime import datetime
 from io import BytesIO
 from pprint import pprint
@@ -100,7 +101,7 @@ def send_order_confirmation(order):
 				Performance.id,
 				Performance.show_id
 			).filter(
-				Performance.date == dateparser.parse(item.name.split(" - ")[1])
+				Performance.date == dateparser.parse(item.name.split(" - ")[1], settings={'PREFER_DATES_FROM': 'future'})
 			).first()
 
 			show_perfs = db.session.query(
@@ -122,7 +123,7 @@ def send_order_confirmation(order):
 					"perf_num": perf_num,
 					"perf_count": len(perf_ids),
 					"tickets": [],
-					"total": int(item.total_money.amount)
+					"total": 0
 				}
 
 			items[perf.id]["tickets"].append({
@@ -131,6 +132,7 @@ def send_order_confirmation(order):
 				"price": int(item.base_price_money.amount),
 				"total": int(item.total_money.amount)
 			})
+			items[perf.id]["total"] += int(item.total_money.amount)
 
 	fulfillment = order.fulfillments[0]
 	recipient = fulfillment.pickup_details.recipient
@@ -148,7 +150,7 @@ def send_order_confirmation(order):
 			id=GeneralLog.get_new_id(),
 			function="send_email",
 			data={
-				"order_details": order_details,
+				"order_details": json.loads(json.dumps(order_details, indent=4, sort_keys=True, default=str)),
 				"items": items
 			}
 		)

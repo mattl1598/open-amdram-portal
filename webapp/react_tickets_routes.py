@@ -14,16 +14,9 @@ from flask import current_app as app
 from webapp.react_email_routes import send_email
 from webapp.react_permissions import check_page_permission
 from webapp.tickets_routes import collect_orders, get_ticket_types, OrderInfo
-from webapp.react_store_routes import datetime_formatter
+from webapp.helpers import datetime_formatter, extract_numbers
 
 bp = Blueprint("react_tickets_routes", __name__)
-
-
-def extract_numbers(string):
-	# Use regular expression to find all numbers in the string
-	numbers = re.findall(r'\d+', string)
-	# Convert the first number found to an integer (assuming there's at least one number)
-	return "".join(numbers) if numbers else float('inf')
 
 
 @bp.get("/members/bookings")
@@ -593,7 +586,7 @@ def orders_api(show, perf=None):
 
 @bp.get("/members/api/orders/show_id/<show_id>")
 @bp.get("/members/api/orders/show_id/<show_id>/<perf>")
-def orders_by_show_id(show_id, perf=None):
+def orders_by_show_id(show_id: str, perf=None):
 	"""admin"""
 	if "auth" in request.args.keys():
 		if request.args.get("auth") != KeyValue.query.get("api_key").value:
